@@ -46,13 +46,6 @@ public final class APlot extends JavaPlugin {
             return;
         }
 
-        if (getConfig().getBoolean("world.auto-create", true) && Bukkit.getWorld(grid.worldName()) == null) {
-            getLogger().info("Criando/carregando mundo de plots '" + grid.worldName() + "'...");
-            WorldCreator creator = new WorldCreator(grid.worldName());
-            creator.generator(new PlotChunkGenerator(grid));
-            creator.createWorld();
-        }
-
         plotManager = new PlotManager(this, grid, databaseManager);
         PlotMenu plotMenu = new PlotMenu(this, plotManager);
 
@@ -66,10 +59,21 @@ public final class APlot extends JavaPlugin {
             plotCmd.setTabCompleter(executor);
         }
 
-        if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
-            new APlotPlaceholders(this).register();
-            getLogger().info("Placeholders do aPlot registrados no PlaceholderAPI.");
-        }
+        // Plugin carrega em STARTUP (para getDefaultWorldGenerator), então criação do mundo
+        // e hook do PlaceholderAPI rodam no primeiro tick após POSTWORLD.
+        Bukkit.getScheduler().runTask(this, () -> {
+            if (getConfig().getBoolean("world.auto-create", true) && Bukkit.getWorld(grid.worldName()) == null) {
+                getLogger().info("Criando/carregando mundo de plots '" + grid.worldName() + "'...");
+                WorldCreator creator = new WorldCreator(grid.worldName());
+                creator.generator(new PlotChunkGenerator(grid));
+                creator.createWorld();
+            }
+
+            if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+                new APlotPlaceholders(this).register();
+                getLogger().info("Placeholders do aPlot registrados no PlaceholderAPI.");
+            }
+        });
 
         getLogger().info("aPlot habilitado com sucesso! Mundo: " + grid.worldName());
     }
