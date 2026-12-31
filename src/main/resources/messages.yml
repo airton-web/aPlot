@@ -1,0 +1,73 @@
+commands:
+  no-permission: "%prefix%<gradient:#FF416C:#FF4B2B>Você não tem permissão para isso.</gradient>"
+  player-only: "%prefix%<gradient:#FF416C:#FF4B2B>Apenas jogadores podem usar este comando.</gradient>"
+
+messages:
+  reloaded: "%prefix%<gradient:#56AB2F:#A8E063>Configuração e mensagens do aPlot recarregadas!</gradient>"
+  world-not-found: "%prefix%<gradient:#FF416C:#FF4B2B>O mundo de terrenos não está carregado.</gradient>"
+  not-in-plot-world: "%prefix%<gradient:#FF416C:#FF4B2B>Você precisa estar no mundo de terrenos.</gradient>"
+  not-inside-plot: "%prefix%<gradient:#FF416C:#FF4B2B>Você precisa estar dentro de um terreno.</gradient>"
+  not-claimed: "%prefix%<gradient:#FF416C:#FF4B2B>Este terreno não tem dono.</gradient>"
+  not-owner: "%prefix%<gradient:#FF416C:#FF4B2B>Você não é o dono deste terreno.</gradient>"
+  already-claimed: "%prefix%<gradient:#FF416C:#FF4B2B>Este terreno já possui um dono.</gradient>"
+  plot-limit-reached: "%prefix%<gradient:#FF416C:#FF4B2B>Você atingiu o limite de</gradient> &f%limit% <gradient:#FF416C:#FF4B2B>terreno(s).</gradient>"
+  player-not-found: "%prefix%<gradient:#FF416C:#FF4B2B>Jogador não encontrado ou offline.</gradient>"
+
+  claimed: "%prefix%<gradient:#56AB2F:#A8E063>Terreno</gradient> &f%id% <gradient:#56AB2F:#A8E063>reivindicado com sucesso!</gradient>"
+  no-plots: "%prefix%<gradient:#FF416C:#FF4B2B>Nenhum terreno encontrado.</gradient>"
+  plot-index-invalid: "%prefix%<gradient:#FF416C:#FF4B2B>Escolha um número entre 1 e</gradient> &f%max%<gradient:#FF416C:#FF4B2B>.</gradient>"
+  teleported-home: "%prefix%<gradient:#56AB2F:#A8E063>Teleportado para o terreno</gradient> &f%id% &7(de &f%owner%&7)."
+  home-set: "%prefix%<gradient:#56AB2F:#A8E063>Home do terreno definida na sua posição!</gradient>"
+
+  info-free: "%prefix%<gradient:#56AB2F:#A8E063>Terreno</gradient> &f%id% &8- &aLivre &7(use /p claim)"
+  info-header: "%prefix%<gradient:#00C9FF:#92FE9D>Informações do Terreno</gradient> &f%id%"
+  info-owner: " &8▪ &7Dono: &f%owner%"
+  info-trusted: " &8▪ &7Permitidos: &a%trusted%"
+  info-denied: " &8▪ &7Banidos: &c%denied%"
+
+  list-header: "%prefix%<gradient:#00C9FF:#92FE9D>Seus Terrenos</gradient> &7(%count%/%limit%)"
+  list-entry: " &e#%num% &8- &fTerreno %id% &7(/p home %num%)"
+
+  usage-trust: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/p trust <jogador>"
+  usage-untrust: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/p untrust <jogador>"
+  usage-deny: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/p deny <jogador>"
+  usage-undeny: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/p undeny <jogador>"
+
+  trusted: "%prefix%&f%target% <gradient:#56AB2F:#A8E063>agora pode construir neste terreno.</gradient>"
+  already-trusted: "%prefix%<gradient:#FF416C:#FF4B2B>Este jogador já tem permissão ou é o dono.</gradient>"
+  untrusted: "%prefix%&f%target% <gradient:#FF416C:#FF4B2B>foi removido deste terreno.</gradient>"
+  not-trusted: "%prefix%<gradient:#FF416C:#FF4B2B>Este jogador não está na lista de permitidos.</gradient>"
+
+  denied: "%prefix%&f%target% <gradient:#FF416C:#FF4B2B>foi banido deste terreno.</gradient>"
+  already-denied: "%prefix%<gradient:#FF416C:#FF4B2B>Este jogador já está banido ou é o dono.</gradient>"
+  undenied: "%prefix%&f%target% <gradient:#56AB2F:#A8E063>foi desbanido deste terreno.</gradient>"
+  not-denied: "%prefix%<gradient:#FF416C:#FF4B2B>Este jogador não está banido.</gradient>"
+
+  clearing: "%prefix%<gradient:#F7971E:#FFD200>Limpando terreno, aguarde alguns segundos...</gradient>"
+  already-clearing: "%prefix%<gradient:#FF416C:#FF4B2B>Este terreno já está sendo limpo.</gradient>"
+  cleared: "%prefix%<gradient:#56AB2F:#A8E063>Terreno limpo com sucesso!</gradient>"
+  deleted: "%prefix%<gradient:#56AB2F:#A8E063>Terreno deletado e liberado!</gradient>"
+
+  no-build: "%prefix%<gradient:#FF416C:#FF4B2B>Você não pode construir aqui!</gradient>"
+  no-interact: "%prefix%<gradient:#FF416C:#FF4B2B>Você não pode interagir aqui!</gradient>"
+  plot-denied-entry: "%prefix%<gradient:#FF416C:#FF4B2B>Você está banido do terreno de</gradient> &f%owner%<gradient:#FF416C:#FF4B2B>!</gradient>"
+  enter-owned: "<gradient:#00C9FF:#92FE9D>Terreno de</gradient> &f%owner% &8(%id%)"
+  enter-free: "<gradient:#56AB2F:#A8E063>Terreno Livre</gradient> &8(%id%) &7- Use /p claim"
+
+  help-header: "%prefix%<gradient:#00C9FF:#92FE9D>Comandos do aPlot</gradient>"
+  help-1: " &e/p auto &8| &e/p claim &8| &e/p home [num|jogador] &8| &e/p sethome"
+  help-2: " &e/p info &8| &e/p list &8| &e/p menu"
+  help-3: " &e/p trust/untrust <jogador> &8| &e/p deny/undeny <jogador>"
+  help-4: " &e/p clear &8| &e/p delete"
+
+menu:
+  title: "<gradient:#00C9FF:#92FE9D>Menu de Terrenos</gradient>"
+  auto-name: "<gradient:#56AB2F:#A8E063>Pegar Terreno Automático</gradient>"
+  auto-lore: "&7Reivindica o primeiro terreno livre."
+  limit-lore: "&7Seus terrenos: &f%count%&7/&f%limit%"
+  home-name: "<gradient:#00C9FF:#92FE9D>Ir para meu Terreno</gradient>"
+  home-lore: "&7Teleporta para o seu primeiro terreno."
+  info-name: "<gradient:#F7971E:#FFD200>Informações do Terreno</gradient>"
+  info-lore: "&7Mostra dono, permitidos e banidos daqui."
+  clear-name: "<gradient:#FF416C:#FF4B2B>Limpar Terreno</gradient>"
+  clear-lore: "&7Reseta todos os blocos do terreno atual."

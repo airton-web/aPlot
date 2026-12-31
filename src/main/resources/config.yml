@@ -1,0 +1,25 @@
+prefix: ""
+
+small-caps:
+  enabled: true
+
+world:
+  # Nome do mundo de terrenos (compatível com Multiverse-Core: /mv create terrenos normal -g aPlot)
+  name: "terrenos"
+  # Cria/carrega o mundo automaticamente ao ligar o servidor
+  auto-create: true
+  plot-size: 32
+  road-width: 7
+  plot-height: 64
+  floor-block: GRASS_BLOCK
+  fill-block: DIRT
+  road-block: STONE_BRICKS
+  wall-block: SMOOTH_STONE_SLAB
+  bottom-block: BEDROCK
+
+limits:
+  # Quantidade padrão de plots (use permissões aplot.plots.2, aplot.plots.5, aplot.plots.unlimited)
+  default-plots: 1
+
+options:
+  enter-actionbar: true

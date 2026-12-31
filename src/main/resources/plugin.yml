@@ -1,0 +1,25 @@
+name: aPlot
+version: '1.0.0'
+main: com.aplot.APlot
+api-version: '1.21'
+load: STARTUP
+description: Sistema completo de terrenos (Plots) no estilo aCore.
+softdepend: [PlaceholderAPI, Multiverse-Core]
+
+commands:
+  plot:
+    description: Gerencia seus terrenos
+    aliases: [p, terreno, terrenos]
+    usage: /<command> <auto|claim|home|sethome|info|list|trust|untrust|deny|undeny|clear|delete|menu>
+    permission: aplot.use
+
+permissions:
+  aplot.use:
+    description: Permite usar comandos básicos de terrenos
+    default: true
+  aplot.admin:
+    description: Ignora proteções e permite administrar qualquer terreno
+    default: op
+  aplot.plots.unlimited:
+    description: Permite ter terrenos ilimitados
+    default: op
