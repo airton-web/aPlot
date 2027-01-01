@@ -72,8 +72,19 @@ public final class APlot extends JavaPlugin {
                 plotWorld = creator.createWorld();
             }
 
-            if (plotWorld != null && getConfig().getBoolean("options.disable-mob-spawning", true)) {
-                plotWorld.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+            if (plotWorld != null) {
+                if (getConfig().getBoolean("options.disable-mob-spawning", true)) {
+                    plotWorld.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+                }
+                if (getConfig().getBoolean("options.disable-weather", true)) {
+                    plotWorld.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+                    plotWorld.setStorm(false);
+                    plotWorld.setThundering(false);
+                }
+                if (getConfig().getBoolean("options.always-day", true)) {
+                    plotWorld.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+                    plotWorld.setTime(6000L);
+                }
             }
 
             if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {

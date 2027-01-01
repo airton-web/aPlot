@@ -27,3 +27,7 @@ options:
   disable-mob-spawning: true
   # Permite spawners e ovos de spawn dentro dos terrenos (útil para RankUP)
   allow-spawners: true
+  # Desativa chuva e tempestades no mundo dos terrenos
+  disable-weather: true
+  # Trava o ciclo de tempo sempre de dia (meio-dia)
+  always-day: true

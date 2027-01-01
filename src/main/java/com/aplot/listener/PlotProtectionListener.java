@@ -20,6 +20,7 @@ import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerBucketFillEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.weather.WeatherChangeEvent;
 
 import java.util.Objects;
 
@@ -136,6 +137,15 @@ public class PlotProtectionListener implements Listener {
     public void onBlockExplode(BlockExplodeEvent event) {
         if (grid.isPlotWorld(event.getBlock().getWorld())) {
             event.blockList().clear();
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onWeatherChange(WeatherChangeEvent event) {
+        if (!event.toWeatherState()) return;
+        if (!grid.isPlotWorld(event.getWorld())) return;
+        if (plugin.getConfig().getBoolean("options.disable-weather", true)) {
+            event.setCancelled(true);
         }
     }
 
