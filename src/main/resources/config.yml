@@ -23,3 +23,7 @@ limits:
 
 options:
   enter-actionbar: true
+  # Bloqueia spawn natural de mobs/animais no mundo dos terrenos
+  disable-mob-spawning: true
+  # Permite spawners e ovos de spawn dentro dos terrenos (útil para RankUP)
+  allow-spawners: true

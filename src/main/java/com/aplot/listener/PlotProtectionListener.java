@@ -12,6 +12,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.*;
+import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
@@ -135,6 +137,20 @@ public class PlotProtectionListener implements Listener {
         if (grid.isPlotWorld(event.getBlock().getWorld())) {
             event.blockList().clear();
         }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onCreatureSpawn(CreatureSpawnEvent event) {
+        if (!grid.isPlotWorld(event.getLocation().getWorld())) return;
+        if (!plugin.getConfig().getBoolean("options.disable-mob-spawning", true)) return;
+
+        SpawnReason reason = event.getSpawnReason();
+        if (reason == SpawnReason.CUSTOM || reason == SpawnReason.COMMAND) return;
+        if (plugin.getConfig().getBoolean("options.allow-spawners", true)
+                && (reason == SpawnReason.SPAWNER || reason == SpawnReason.SPAWNER_EGG || reason == SpawnReason.BREEDING)) {
+            return;
+        }
+        event.setCancelled(true);
     }
 
     @EventHandler(ignoreCancelled = true)

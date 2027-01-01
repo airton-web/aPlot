@@ -10,6 +10,8 @@ import com.aplot.placeholders.APlotPlaceholders;
 import com.aplot.world.PlotChunkGenerator;
 import com.aplot.world.PlotGrid;
 import org.bukkit.Bukkit;
+import org.bukkit.GameRule;
+import org.bukkit.World;
 import org.bukkit.WorldCreator;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.generator.ChunkGenerator;
@@ -62,11 +64,16 @@ public final class APlot extends JavaPlugin {
         // Plugin carrega em STARTUP (para getDefaultWorldGenerator), então criação do mundo
         // e hook do PlaceholderAPI rodam no primeiro tick após POSTWORLD.
         Bukkit.getScheduler().runTask(this, () -> {
-            if (getConfig().getBoolean("world.auto-create", true) && Bukkit.getWorld(grid.worldName()) == null) {
+            World plotWorld = Bukkit.getWorld(grid.worldName());
+            if (getConfig().getBoolean("world.auto-create", true) && plotWorld == null) {
                 getLogger().info("Criando/carregando mundo de plots '" + grid.worldName() + "'...");
                 WorldCreator creator = new WorldCreator(grid.worldName());
                 creator.generator(new PlotChunkGenerator(grid));
-                creator.createWorld();
+                plotWorld = creator.createWorld();
+            }
+
+            if (plotWorld != null && getConfig().getBoolean("options.disable-mob-spawning", true)) {
+                plotWorld.setGameRule(GameRule.DO_MOB_SPAWNING, false);
             }
 
             if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
